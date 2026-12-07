@@ -27,8 +27,8 @@ function step(i){const [name,title,desc,code,lang]=d.flow[i];document.querySelec
 $('nodes').onclick=e=>{if(e.target.matches('.node'))step(Number(e.target.dataset.step))};step(0);
 const icons=['{ }','DB','&lt;/&gt;','SQL'];
 $('skillGrid').innerHTML=d.skills.map(([title,primary,other,desc],i)=>'<article class="card"><span class="icon">'+icons[i]+'</span><h3>'+esc(title)+'</h3><strong>'+esc(primary)+'</strong><small>'+esc(other)+'</small><p>'+esc(desc)+'</p></article>').join('');
-$('summary').innerHTML=tags(d.keywords)+'<strong>자격 · '+esc(d.credential)+'</strong>';
-$('timeline').innerHTML=[[d.activities,'프로젝트 활동'],[d.education,'학력 및 자격']].map(([entries,title])=>'<article class="timeline"><h3>'+title+'</h3>'+entries.map(([time,name,desc])=>'<div class="entry"><small>'+esc(time)+'</small><b>'+esc(name)+'</b><p>'+esc(desc)+'</p></div>').join('')+'</article>').join('');
+$('summary').innerHTML=tags(d.keywords);
+$('timeline').innerHTML=[[d.activities,'프로젝트 활동'],[d.education,'학력']].map(([entries,title])=>'<article class="timeline"><h3>'+title+'</h3>'+entries.map(([time,name,desc])=>'<div class="entry"><small>'+esc(time)+'</small><b>'+esc(name)+'</b><p>'+esc(desc)+'</p></div>').join('')+'</article>').join('');
 const filters=['전체',...new Set(d.projects.map(x=>x.kind))];
 $('filters').innerHTML=filters.map((f,i)=>'<button class="filter" data-filter="'+i+'">'+esc(f)+'</button>').join('');
 function projects(filter){document.querySelectorAll('.filter').forEach(b=>b.setAttribute('aria-pressed',filters[b.dataset.filter]===filter));$('projectGrid').innerHTML=d.projects.map((p,i)=>filter==='전체'||filter===p.kind?'<article class="card"><img class="thumb" src="assets/'+esc(p.art)+'.svg" alt=""><h3>'+esc(p.name)+'</h3><p>'+esc(p.short).replace('\n','<br>')+'</p><div class="tags">'+tags(p.tags)+'</div><div class="actions"><button class="detail" data-project="'+i+'">상세보기</button><a href="'+esc(p.url)+'">GitHub ↗</a></div></article>':'').join('')}

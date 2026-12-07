@@ -12,8 +12,7 @@ const portfolio = {
   ],
   skills:[['백엔드','Java · Spring Boot','JPA · MyBatis','요청 처리부터 서비스 로직, 데이터 접근까지 구현합니다.'],['데이터베이스','MySQL · MariaDB','PostgreSQL · H2','관계를 모델링하고 SQL로 필요한 데이터를 조회합니다.'],['프론트엔드·도구','HTML · CSS · JavaScript','Git · Docker · GitHub Actions','웹 화면을 구현하고 컨테이너 기반 배포를 경험했습니다.']],
   activities:[['2026 · 팀 프로젝트','SIM:US','참여 화면 구현과 웹·Unity 이벤트 연동'],['캡스톤 프로젝트','Fluento','Spring Boot 백엔드 개발과 배포 환경 구성'],['개인 프로젝트','ArticleBuddy','기술 선택과 구현 과정을 ADR 6편으로 기록']],
-  education:[['재학','신구대학교','컴퓨터소프트웨어 계열 · 3학년'],['2026.02','정보처리산업기사','필기 합격']],
-  credential:'정보처리산업기사 필기 합격',
+  education:[['재학','신구대학교','컴퓨터소프트웨어 계열 · 3학년']],
   projects:[
     {name:'Fluento',art:'fluento',kind:'Spring',short:'학습 기록을 관리하는 웹 서비스입니다.\nSpring Boot API와 데이터 모델을 설계했습니다.',tags:['Java','Spring Boot','Docker'],url:'https://github.com/jeongsua-web/3mong',details:['학습 데이터를 사용자별로 기록하고 조회할 구조가 필요했습니다.','요구사항 정리, 백엔드 개발, DB 설계와 배포를 담당했습니다.','웹 클라이언트 → Spring Boot → 관계형 데이터베이스','데이터 접근 계층을 구성하고 EC2·Docker 환경에서 CI/CD 배포를 구성했습니다.']},
     {name:'SIM:US',art:'simus',kind:'기타',short:'참가자의 선택이 도시 지표를 바꾸는 3D 시뮬레이션입니다.\n참여 화면과 Unity 사이의 이벤트를 연결했습니다.',tags:['Next.js','Unity WebGL','PostgreSQL'],url:'https://github.com/jeongsua-web/simus',details:['여러 참가자의 선택을 하나의 도시 상태에 반영해야 했습니다.','메인 참여 화면과 백엔드 일부, 맵 품질 개선을 담당했습니다.','브라우저 ↔ Caddy ↔ Next.js ↔ PostgreSQL','웹과 Unity가 postMessage로 이벤트를 주고받고, 웹은 회차 스냅샷을 주기적으로 조회합니다.']},
