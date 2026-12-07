@@ -4,7 +4,7 @@ const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&
 const tags = values => values.map(x => '<span class="tag">'+esc(x)+'</span>').join('');
 const links = [['home','홈'],['about','소개'],['history','이력'],['projects','프로젝트'],['core','역량'],['trouble','트러블슈팅'],['contact','연락처']];
 $('nav').innerHTML=links.map(([id,label])=>'<a href="#'+id+'">'+label+'</a>').join('');
-$('brand').textContent=d.latin.split(' ')[0].toLowerCase();
+$('brand').textContent=d.name;
 ['name','latin','role'].forEach(id=>$(id).textContent=d[id]);
 $('slogan').innerHTML=esc(d.slogan).replace('백엔드 개발자','<em>백엔드 개발자</em>');
 $('location').textContent='⌖  '+d.location;

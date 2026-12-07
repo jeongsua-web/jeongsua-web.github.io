@@ -1,6 +1,6 @@
 // 공개 전 연락처와 예시 내용을 수정하세요. PDF는 assets/resume.pdf에서 교체합니다.
 const portfolio = {
-  name:'정수아', latin:'SUA JEONG', slogan:'기능과 데이터를 잇는 백엔드 개발자', role:'신입 백엔드 / Java · Spring 웹 개발자', location:'대한민국', school:'신구대학교 컴퓨터소프트웨어 계열', github:'https://github.com/jeongsua-web', email:'sua@example.com', blog:'https://example.com', photo:'', resume:'assets/resume.pdf',
+  name:'정수아', latin:'SUA JEONG', slogan:'기능과 데이터를 잇는 백엔드 개발자', role:'신입 백엔드 / Java · Spring 웹 개발자', location:'대한민국', school:'신구대학교 컴퓨터소프트웨어 계열', github:'https://github.com/jeongsua-web', email:'suajeong8@gmail.com', blog:'https://example.com', photo:'', resume:'assets/resume.pdf',
   keywords:['Java','Spring Boot','MySQL'],
   flow:[
     ['Client','클라이언트','브라우저가 학습 기록을 조회하기 위해 서버에 HTTP 요청을 보냅니다.','GET /api/records HTTP/1.1\nAccept: application/json','HTTP'],
