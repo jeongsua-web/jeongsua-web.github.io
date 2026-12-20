@@ -1,0 +1,20 @@
+﻿SIM:US · 로컬 동시 요청 검증
+기준 커밋 5f256ac · Node.js 24 / Next.js / PostgreSQL 16
+테스트마다 새로운 PostgreSQL 클러스터와 전용 DB를 사용했다.
+전체 통합 테스트 중단 후 동일한 앱 빌드에서 별도 실행기로 NPC 이벤트 테스트를 호출했다.
+선택 API와 테스트의 검증 조건은 변경하지 않았다. Unity 렌더링과 전시 환경의 부하는 검증하지 않았다.
+
+별도 실행 로그 발췌
+PASS: 8 independent HTTP cookie identities, 16 concurrent submissions, exactly 8 ledger entries; city/people/weighted regions/clamping, own-response restoration, hidden pre-result
+PASS: arrival-only events, no 90s fallback, 60s guidance, durable place exit/reentry, restart, concurrency, score idempotence, unlocated/foreign-map exclusion and 1000 actual arrivals
+동일 요청 네 건에 대한 검증 조건 (npc-events.integration.mjs)
+  const before=(await pool.query('SELECT version FROM simus.city_states WHERE session_id=$1',[sid])).rows[0].version;
+  const responses=await Promise.all(Array.from({length:4},()=>call('/api/choices',{method:'POST',cookie:owner.cookie,data:payload})));
+  assert.deepEqual(responses.map(r=>r.status).sort(),[200,200,200,201]);
+  assert.equal(BigInt((await pool.query('SELECT version FROM simus.city_states WHERE session_id=$1',[sid])).rows[0].version),BigInt(before)+1n);
+  assert.equal((await pool.query('SELECT response_count FROM simus.participant_alignments WHERE session_id=$1 AND participant_id=$2',[sid,pid])).rows[0].response_count,'1');
+
+전체 실행에서 중단된 별도 검사 (stage-integration.mjs 80행)
+검사 순서: 도시 상태 버전, 행복도, 청결도
+  actual: [ '1', 50.1, 50.3 ],
+  expected: [ '1', 50.1, 50.4 ],

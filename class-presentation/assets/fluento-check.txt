@@ -1,0 +1,53 @@
+﻿Fluento · 로컬 스트림 검증
+서버 기준 커밋 90085df · Java 17 / PostgreSQL 16 / Redis 7.4.2 / Chrome
+빈 데이터베이스에 저장소의 V1~V4 SQL을 적용했다. 외부 AI 주소만 로컬 모의 서버로 변경했다.
+회원가입, 로그인, 채팅방 생성, 메시지 전송은 HTTP로 요청했다.
+JWT를 쿼리 매개변수로 전달하고 Chrome EventSource에서 수신 순서를 검사했다.
+각 모의 응답은 답변 조각 두 개와 평가 점수 95점을 반환하도록 설정했다.
+아래는 클라이언트 실행 로그이며 실제 AI나 전체 사용자 화면을 시험한 결과는 아니다.
+
+signup 200
+login 200
+rooms 201
+messages 202
+unauthenticated 403
+{
+  events: [
+    'ai_start',
+    'level_assessment',
+    'ai_chunk',
+    'ai_chunk',
+    'evaluation',
+    'ai_complete'
+  ],
+  closed: true
+}
+messages 202
+{
+  events: [
+    'ai_start',
+    'level_assessment',
+    'ai_chunk',
+    'ai_chunk',
+    'evaluation',
+    'ai_complete'
+  ],
+  closed: true
+}
+messages 202
+{
+  events: [
+    'ai_start',
+    'level_assessment',
+    'ai_chunk',
+    'ai_chunk',
+    'evaluation',
+    'level_adjustment',
+    'ai_complete'
+  ],
+  closed: true
+}
+
+서버 로그 발췌 · 응답 전송 후 예외의 원인은 추가 확인이 필요하다.
+Unable to handle the Spring Security Exception because the response is already committed.
+org.springframework.security.authorization.AuthorizationDeniedException: Access Denied
