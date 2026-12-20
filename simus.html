@@ -1,13 +1,11 @@
 <!doctype html><html lang=ko><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>SIM:US · 정수아의 포트폴리오</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <link rel="stylesheet" href="portfolio.css">
+<script defer src="portfolio.js"></script>
 </head>
-<body class="detail">
-<header><a href="index.html#home"><strong><em>~/</em> 정수아</strong></a>
-<nav aria-label="프로젝트 탐색"><a href="index.html#projects">← 프로젝트 목록</a><a href="#simus-cases">기술 사례</a></nav></header>
-<main id="simus">
-<div class="project-head">
-<small>02　2026.09 — 12 · 2인 팀</small>
+<body class="detail simus"><header><div class="bar"><a class="brand" href="index.html#home"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg>정수아</a><nav class="track" aria-label="상세 목차"><a href="#structure">구조</a><a href="#demo">시연 화면</a><a href="#simus-cases">중복 제출 방지</a><a href="#unity">Unity 연동</a></nav><a class="action mini" href="index.html#projects"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m6-6-6 6 6 6"/></svg> 프로젝트 목록</a></div></header>
+ <main id="simus"><div class="project-head"><div class="project-copy">
+<small>2026.09 — 12 · 2인 팀</small>
 <h1>SIM:US<em>.</em></h1>
 <p class="lead">여러 사람의 선택이 한 도시를 바꾸는 과정</p>
 <p>관람객이 길에 떨어진 쓰레기를 줍기로 하면 도시의 청결도가 달라집니다. 다음 관람객은 앞선 선택이 쌓인 도시에서 새로운 결정을 내립니다.</p>
@@ -15,10 +13,11 @@
       <dt>정수아 · 본인</dt><dd>시스템 설계, 웹과 Unity 연동, 백엔드 개발과 데이터베이스 설계</dd>
       <dt>손민경</dt><dd>3D 에셋과 도시 맵 제작, 사용자 화면 제작, 서비스 배포</dd>
     </dl>
-<p class="skills"><b>사용 기술</b>　TypeScript · Next.js · PostgreSQL · Unity WebGL</p>
-<div class="links"><a class="btn" href="#demo">시연 화면 보기 ↓</a><a href="#simus-cases">중복 제출 방지와 Unity 연동 ↓</a><a href="https://github.com/jeongsua-web/simus">저장소 ↗</a></div>
+<div class="tags"><span>TypeScript</span><span>Next.js</span><span>PostgreSQL</span><span>Unity WebGL</span></div>
+<div class="links"><a class="btn" href="#demo">시연 화면 보기 ↓</a><a href="#simus-cases">중복 제출 방지 ↓</a><a href="https://github.com/jeongsua-web/simus">저장소 ↗</a></div>
 </div>
-<section><h2><small>01</small>선택이 도시에 반영되는 과정</h2>
+<a class="cover" href="assets/cards/simus-home.png" aria-label="SIM:US 화면 원본 보기"><div class="shot city"><img src="assets/cards/simus-home.png" width="1140" height="840" alt="SIM:US 도시와 참여 시작 화면"></div></a></div>
+<section id="structure"><h2><small>01</small>선택이 도시에 반영되는 과정</h2>
 <article><h3>웹에서 서버로</h3><div>    <div class="flow" role="group" aria-label="선택을 저장하고 도시 화면에 반영하는 과정">
       <div><b>참여 화면</b>상황별 선택 전송</div><i>요청</i>
       <div class="server"><b>Next.js API</b>응답 자격 확인<br>점수와 변화량 계산</div><i>저장</i>
@@ -28,20 +27,14 @@
 </section>
 <section id="demo"><h2><small>02</small>도시 체험과 선택 결과</h2>
 <p>2026년 11월 30일 로컬 환경에서 촬영한 v003 시연 화면입니다. 이미지를 누르면 원본을 볼 수 있습니다.</p>
-<div class="gallery">
-<a href="assets/simus/05-city-desktop.png"><img width="1920" height="1080" src="assets/simus/05-city-desktop.png" alt="SIM:US 도시 진입 화면">도시 진입 ↗</a>
-<a href="assets/simus/06-situation-desktop.png"><img width="1920" height="1200" src="assets/simus/06-situation-desktop.png" alt="SIM:US 상황과 선택지 화면">상황과 선택지 ↗</a>
-<a href="assets/simus/09-choice-result-desktop.png"><img width="1920" height="1200" src="assets/simus/09-choice-result-desktop.png" alt="SIM:US 선택 후 도시 변화 화면">선택 후 도시 변화 ↗</a>
-</div>
-<div class="mobile-demo">
-<div><h3>모바일에서 보는 선택 전후</h3>
-<p>길에 떨어진 쓰레기를 발견한 참여자가 행동을 고르면 그 선택으로 달라진 도시 지표가 표시됩니다. 두 화면은 당시 테스트 회차의 기록입니다.</p></div>
-<a class="phone" href="assets/simus/07-situation-mobile.png"><img width="430" height="932" src="assets/simus/07-situation-mobile.png" alt="SIM:US 모바일 · 상황 선택 화면">모바일 · 상황 선택 ↗</a>
-<a class="phone" href="assets/simus/08-choice-result-mobile.png"><img width="430" height="932" src="assets/simus/08-choice-result-mobile.png" alt="SIM:US 모바일 · 선택 결과 화면">모바일 · 선택 결과 ↗</a>
-</div>
+<div class="gallery" role="region" aria-label="도시 체험 시연 화면" tabindex="0">
+<div class="viewer"><a href="assets/simus/05-city-desktop.png" data-title="도시 진입" class="slide"><img src="assets/simus/05-city-desktop.png" alt="SIM:US 도시 진입 화면"></a><a href="assets/simus/06-situation-desktop.png" data-title="상황과 선택지" class="slide"><img src="assets/simus/06-situation-desktop.png" alt="SIM:US 상황과 선택지 화면"></a><a href="assets/simus/09-choice-result-desktop.png" data-title="선택 후 도시 변화" class="slide"><img src="assets/simus/09-choice-result-desktop.png" alt="SIM:US 선택 후 도시 변화 화면"></a><a href="assets/simus/07-situation-mobile.png" data-title="모바일 · 상황 선택" class="slide"><img src="assets/simus/07-situation-mobile.png" alt="SIM:US 모바일 · 상황 선택 화면"></a><a href="assets/simus/08-choice-result-mobile.png" data-title="모바일 · 선택 결과" class="slide"><img src="assets/simus/08-choice-result-mobile.png" alt="SIM:US 모바일 · 선택 결과 화면"></a></div>
+<div class="gallery-controls"><button aria-label="이전 화면"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button><span aria-live="polite"></span><button aria-label="다음 화면"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
+<div class="thumbs"><button aria-label="도시 진입"><img alt="" src="assets/simus/05-city-desktop.png"></button><button aria-label="상황과 선택지"><img alt="" src="assets/simus/06-situation-desktop.png"></button><button aria-label="선택 후 도시 변화"><img alt="" src="assets/simus/09-choice-result-desktop.png"></button><button aria-label="모바일 · 상황 선택"><img alt="" src="assets/simus/07-situation-mobile.png"></button><button aria-label="모바일 · 선택 결과"><img alt="" src="assets/simus/08-choice-result-mobile.png"></button></div></div>
+<p>모바일 화면에서는 길에 떨어진 쓰레기를 발견한 참여자가 행동을 고르고, 그 선택으로 달라진 도시 지표를 확인할 수 있습니다.</p>
 <p>이 캡처는 당시 로컬 빌드의 동작을 보여줍니다. 전시 현장의 동시 접속 성능이나 최신 배포 상태는 확인하지 않았습니다.</p>
 <a class="source" href="https://github.com/jeongsua-web/simus/blob/5f256ac2eb3fbb2b64e160765b65d7d909f8f082/docs/verification/v003-local-qa.md">로컬 연동 검증 기록 ↗</a></section>
-<section id="simus-cases"><h2><small>03</small>중복 제출 방지와 Unity 연동</h2>
+<section id="simus-cases"><h2><small>03</small>중복 제출 방지</h2>
 <div class="cases" id="simus-panel">
   <article>
     <div><small>SIM:US / PostgreSQL</small><h3>같은 선택을 다시 보내면 점수도 두&nbsp;번 오를까?</h3></div>
@@ -61,6 +54,7 @@
       <h4>요청 키와 이벤트 ID를 함께 쓰는 이유</h4>
       <p>같은 회차와 참여자 안에서 요청 키는 재전송을 구분합니다. 키를 바꿔도 같은 이벤트에 두 번 응답할 수 없도록 <code>event_id</code>에 고유 제약을 뒀습니다. 선택 기록, 개인 성향, 도시 지표와 지역 오염도는 하나의 트랜잭션으로 갱신합니다.</p>
       <h4>같은 요청 네 건을 동시에 보내 확인한 결과</h4>
+<div class="metrics"><div><b>4건</b>동시 요청</div><div><b>1건</b>신규 저장</div><div><b>3건</b>기존 기록 반환</div></div>
 <p>로컬 PostgreSQL에서 같은 참여자의 동일한 요청을 네 번 동시에 보냈습니다. 신규 저장은 1건(201), 기존 기록 반환은 3건(200)이었습니다. 도시 상태 버전은 한 번 증가했고 참여자의 응답 횟수도 1회로 기록됐습니다.</p>
 <p>별도 테스트에서는 참여자 8명이 각자 같은 요청을 두 번씩 보냈습니다. 요청 16건에 대해 선택 기록은 8건 남았습니다.</p>
 <details class="fold" open><summary>검증 범위와 남은 문제</summary><p>중복 제출 테스트는 통과했습니다. 전체 통합 테스트는 별도 도시 지표 검사에서 청결도가 예상값 50.4와 달리 50.3으로 나와 중단됐습니다. 이후 중복 제출 시나리오를 따로 실행해 결과를 확인했습니다. 이 실험은 전시 현장의 처리량을 측정한 결과가 아닙니다.</p>
@@ -75,7 +69,7 @@
       </div>
     </div>
   </article>
-  <article>
+  </div></section><section id="unity"><h2><small>04</small>웹과 Unity 연동</h2><div><article>
     <div><small>SIM:US / Unity WebGL</small><h3>웹에서 내 캐릭터를 어떻게 찾을까?</h3></div>
     <div>
       <p>팀원이 제작한 3D 도시에서 카메라가 참여자 본인의 캐릭터를 따라가도록 웹과 Unity 사이의 연결 절차를 설계했습니다.</p>
