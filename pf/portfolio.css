@@ -35,7 +35,31 @@ nav a[aria-current]:after{content:"";position:absolute;bottom:4px;left:0;right:0
 .github svg:last-child{width:15px}
 .action:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 5px 14px #25356112}
 .primary,.btn{color:white;background:var(--accent);border-color:var(--accent)}
-.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4%;padding:58px 0 68px}
+.hero{padding:58px 0 68px}
+.hero .tags{margin-bottom:0}
+@media screen{
+ :root:has(.portfolio){--bar:48px}
+ .portfolio header nav{width:89%;margin:auto}
+ .portfolio .action{padding:12px 15px;gap:7px}
+}
+@media screen and (min-width:801px){
+ :root:has(.portfolio){--bar:0px}
+ .portfolio{display:grid;grid-template-columns:clamp(135px,14vw,196px) minmax(0,1fr);gap:4vw;width:min(1280px,90%);margin:auto}
+ .portfolio main,.portfolio footer{width:100%}
+ .portfolio header{align-self:start;top:clamp(28px,8vh,88px);border:0;background:none;backdrop-filter:none}
+ .portfolio header nav{width:100%;flex-direction:column;align-items:flex-start;gap:4px}
+ .portfolio nav a{padding:10px 0;color:var(--muted)}
+ .portfolio nav a:is(:hover,:focus-visible,[aria-current]){color:var(--blue);font-weight:750}
+ .portfolio nav a:after{display:none}
+ .hero{padding:clamp(38px,7vh,78px) 0 56px}
+ .hero h1{font-size:clamp(42px,4.9vw,68px)}
+ .hero h1 br{display:none}
+}
+@media screen and (min-width:801px) and (max-width:1050px){
+ .portfolio .about-grid,.portfolio .stack-grid{grid-template-columns:1fr;gap:24px}
+ .portfolio .cards,.portfolio .case-index{gap:16px}
+ .portfolio .card-info,.portfolio .case-index a{padding:18px}
+}
 .eyebrow{display:flex;align-items:center;gap:10px;color:var(--blue);font-size:16px;font-weight:750}
 .eyebrow:before{content:"";width:25px;height:3px;background:currentColor}
 h1{font-size:clamp(46px,5.25vw,74px);font-weight:800;letter-spacing:-.063em;line-height:1.16;margin:16px 0 22px}
@@ -43,18 +67,6 @@ h1 em{font-weight:inherit}
 .hero p{font-size:clamp(17px,1.42vw,20px);line-height:1.75;letter-spacing:-.03em}
 .tags{gap:7px;margin:22px 0 30px}
 .tags span{border-radius:7px;padding:5px 11px;background:#edf1f7;color:#394964;font:600 14px/1.45 var(--sans);letter-spacing:-.015em}
-.illustration{position:relative;text-align:center;isolation:isolate}
-.art{background:radial-gradient(ellipse at center,#e4ecff,transparent 70%)}
-.art svg{width:100%}
-.wire{animation:transmit 4s linear infinite}
-@keyframes transmit{to{stroke-dashoffset:-445}}
-.unit{transition:transform .36s ease}
-[data-step="0"] .send,[data-step="1"] .proc,[data-step="2"] .store{transform:translateY(-10px)}
-.stepper{display:inline-flex;gap:8px;align-items:center;color:#8597b8;margin-top:-4px}
-.stepper button{font-size:14px;font-weight:700;min-width:64px;min-height:40px;border:1px solid #d9e2f4;border-radius:24px;background:white;color:#495775}
-.stepper button:hover{border-color:var(--blue)}
-.stepper [aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
-#step-text{font-size:14px;margin:10px auto 0;color:var(--body);min-height:2em}
 section,footer{padding:58px 0 68px;border-top:1px solid var(--line)}
 h2{display:flex;align-items:baseline;gap:15px;font-size:clamp(32px,3vw,42px);margin-bottom:30px;font-weight:780}
 h2 small{font:650 16px/1.2 Menlo,monospace;letter-spacing:-.035em}
@@ -190,9 +202,6 @@ output span{color:#d3c4ff;font-size:19px;font-weight:700}
  .flow div,.model div{padding:10px 14px}
  .flow b{display:inline;margin-right:10px}
  .detail article{grid-template-columns:1fr;gap:16px}
- .hero{gap:1%;grid-template-columns:1.12fr 1fr}
- .hero .actions{gap:8px}
- .hero .action{padding:13px 15px}
 }
 @media(max-width:800px){
  :root{--bar:104px}
@@ -201,16 +210,12 @@ output span{color:#d3c4ff;font-size:19px;font-weight:700}
  .bar .action{font-size:13px;padding:8px 12px}
  nav{grid-row:2;grid-column:1/-1;justify-content:space-between;gap:6px;font-size:clamp(12px,3.45vw,15px);overflow-x:auto}
  nav a{min-height:44px}
- .hero,.cards,.case-index,.about-grid,.stack-grid,.project-head{grid-template-columns:1fr;gap:22px}
+ .cards,.case-index,.about-grid,.stack-grid,.project-head{grid-template-columns:1fr;gap:22px}
  .hero{padding:42px 0 38px}
  .hero h1{font-size:clamp(42px,10vw,60px)}
  .intro{max-width:520px}.intro p{font-size:17px}
- .illustration{margin:auto;width:min(100%,410px)}
- .art{max-width:350px;margin:auto}
  .tags{margin:16px 0 23px;gap:6px}
  .tags span{font-size:13px;padding:5px 9px}
- .stepper button{min-height:40px}
- .stepper{margin-top:2px}
  body{font-size:16px}
  section,footer,.detail section{padding:34px 0 44px}
  h2{margin-bottom:22px;gap:10px}
@@ -236,8 +241,12 @@ output span{color:#d3c4ff;font-size:19px;font-weight:700}
  .contact-row .action{font-size:14px;padding:12px 14px}
  .detail-footer a{font-size:14px}
 }
+@media screen and (max-width:600px){
+ .portfolio .action{font-size:14px;padding:12px 10px;gap:6px}
+ .portfolio .github svg:last-child{display:none}
+ .portfolio .contact-row .actions{flex-wrap:nowrap;gap:8px}
+}
 @media(max-width:380px){
- .hero .action{font-size:14px;padding:12px}
  .tags span{font-size:12px;padding:4px 7px}
  .card-info,.case-index a,.stack-grid>div{padding:16px}
  .card-info .row{font-size:12px}
@@ -247,7 +256,7 @@ output span{color:#d3c4ff;font-size:19px;font-weight:700}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 @media print{
  @page{size:A4;margin:15mm}
- header,.actions,.illustration,.detail-footer,.gallery-controls,.thumbs,#copy,#scores,.links .btn{display:none}
+ header,.actions,.detail-footer,.gallery-controls,.thumbs,#copy,#scores,.links .btn{display:none}
  body{background:white;font-size:12px}main,footer{width:100%}
  .detail article,.hero,.project-head{display:block}
  .detail section,section,.project-head,.hero{padding:16px 0}

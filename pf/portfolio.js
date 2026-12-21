@@ -4,7 +4,7 @@ const menu = [...document.querySelectorAll('.track a')].map(link => ({
 }))
 let highlighted
 function trackSection() {
-  const edge = document.querySelector('header').offsetHeight + 50
+  const edge = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 40
   const atBottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
   const requested = menu.find(item => item.link.hash === location.hash &&
     item.target.getBoundingClientRect().top >= edge - 42)
@@ -20,17 +20,6 @@ window.addEventListener('resize', trackSection)
 window.addEventListener('hashchange', trackSection)
 window.addEventListener('pageshow',trackSection)
 trackSection()
-
-const diagram = document.querySelector('.illustration')
-if (diagram) {
-  const labels = ['SIM:US에서 선택한 행동을 서버로 보냅니다.', '서버가 같은 요청을 이미 처리했는지 확인합니다.', '새 선택과 도시 점수를 한 트랜잭션으로 저장합니다.']
-  const steps = [...diagram.querySelectorAll('button')]
-  steps.forEach((button, i) => button.addEventListener('click', () => {
-    diagram.dataset.step = i
-    steps.forEach(item => item.setAttribute('aria-pressed', item === button))
-    diagram.querySelector('#step-text').textContent = labels[i]
-  }))
-}
 
 const copyButton = document.getElementById('copy')
 if (copyButton) {
